@@ -1,0 +1,76 @@
+
+=== Stage 1: case data ===
+Buses: 1 slack, 4 PV, 9 PQ (total 14)
+Slack bus: 1 | PV buses: [2 3 6 8]
+Total load: 259.0 MW, 73.5 MVAr
+
+=== Stage 2: Ybus ===
+Ybus: 14x14, 54 nonzeros, max |Ybus_own - Ybus_mp| = 0.000e+00 (limit 1e-10)
+
+=== Stage 3: Newton-Raphson (flat start) ===
+  iter 0: max |mismatch| = 9.219e-01 pu
+  iter 1: max |mismatch| = 1.005e-01 pu
+  iter 2: max |mismatch| = 7.104e-04 pu
+  iter 3: max |mismatch| = 5.978e-08 pu
+  iter 4: max |mismatch| = 7.774e-15 pu
+Converged in 4 iterations.
+
+=== Stage 4: flows and losses ===
+Slack bus 1: P = 232.393 MW, Q = -16.549 MVAr
+PV bus  2: Q =   43.557 MVAr
+PV bus  3: Q =   25.075 MVAr
+PV bus  6: Q =   12.731 MVAr
+PV bus  8: Q =   17.623 MVAr
+Total losses: 13.3933 MW, 30.1224 MVAr
+
+=== Stage 5: validation against MATPOWER runpf ===
+Metric                                        Own       MATPOWER       |diff|      Limit       
+Ybus max element difference (pu)                0              -            0      1e-10   PASS
+NR iterations from flat start                   4              -            -          6   PASS
+Final max mismatch (pu)               7.77414e-15              -            -      1e-08   PASS
+Max |Vm difference| (pu)                        -              -  5.48006e-12      1e-06   PASS
+Max |Va difference| (deg)                       -              -  2.61997e-10     0.0001   PASS
+Total active loss (MW)                    13.3933        13.3933  4.66937e-10       0.01   PASS
+Total reactive loss (MVAr)                30.1224        30.1224  2.03348e-09          -   info
+Slack P (MW)                              232.393        232.393  4.64033e-09          -   info
+Slack Q (MVAr)                           -16.5493       -16.5493  6.99981e-10          -   info
+
+=== Stage 6: solar PV integration ===
+Weakest PQ bus in base case: bus 4 (Vm = 1.0177 pu)
+  PV =   0 MW: Vm(bus 4) = 1.0177 pu, losses = 13.3933 MW, iter = 4, converged = 1
+  PV =   5 MW: Vm(bus 4) = 1.0185 pu, losses = 12.8433 MW, iter = 4, converged = 1
+  PV =  10 MW: Vm(bus 4) = 1.0193 pu, losses = 12.3103 MW, iter = 4, converged = 1
+  PV =  15 MW: Vm(bus 4) = 1.0201 pu, losses = 11.7941 MW, iter = 4, converged = 1
+  PV =  20 MW: Vm(bus 4) = 1.0209 pu, losses = 11.2946 MW, iter = 4, converged = 1
+  PV =  25 MW: Vm(bus 4) = 1.0217 pu, losses = 10.8117 MW, iter = 4, converged = 1
+  PV =  30 MW: Vm(bus 4) = 1.0225 pu, losses = 10.3452 MW, iter = 4, converged = 1
+  PV =  35 MW: Vm(bus 4) = 1.0233 pu, losses = 9.8951 MW, iter = 4, converged = 1
+  PV =  40 MW: Vm(bus 4) = 1.0241 pu, losses = 9.4612 MW, iter = 4, converged = 1
+Minimum losses on the sweep grid: 9.4612 MW at 40 MW of PV (base 13.3933 MW); bus 4 load is 47.8 MW
+Extended sweep 0-300 MW: minimum losses 3.4772 MW at 185 MW (|V| bus 4 = 1.0436 pu, slack P = 37.5 MW); losses exceed base case from NaN MW; max Vm in sweep 1.0900 pu; all converged = 1
+
+=== Stage 7: N-1 contingency screening ===
+  outage 1-2   : 5 iter, Vm min 0.9935 pu (bus  5), max 1.0900 pu, largest flow change  +245.6% on 1-5 (+185.5 MW)
+  outage 1-5   : 4 iter, Vm min 1.0064 pu (bus  5), max 1.0900 pu, largest flow change   +87.9% on 2-5 (+36.5 MW)
+  outage 2-3   : 4 iter, Vm min 1.0100 pu (bus  3), max 1.0900 pu, largest flow change  +304.5% on 3-4 (+70.9 MW)
+  outage 2-4   : 4 iter, Vm min 1.0071 pu (bus  4), max 1.0900 pu, largest flow change   -67.9% on 3-4 (-15.8 MW)
+  outage 2-5   : 4 iter, Vm min 1.0100 pu (bus  3), max 1.0900 pu, largest flow change   -40.2% on 4-5 (-24.6 MW)
+  outage 3-4   : 4 iter, Vm min 1.0100 pu (bus  3), max 1.0900 pu, largest flow change   +34.3% on 2-3 (+25.1 MW)
+  outage 4-5   : 4 iter, Vm min 1.0100 pu (bus  3), max 1.0900 pu, largest flow change  +253.2% on 10-11 (+9.6 MW)
+  outage 4-7   : 4 iter, Vm min 1.0100 pu (bus  3), max 1.0900 pu, largest flow change  +214.3% on 10-11 (+8.1 MW)
+  outage 4-9   : 4 iter, Vm min 1.0100 pu (bus  3), max 1.0900 pu, largest flow change   +89.2% on 10-11 (+3.4 MW)
+  outage 5-6   : 4 iter, Vm min 1.0100 pu (bus  3), max 1.0900 pu, largest flow change  +540.7% on 9-10 (+28.3 MW)
+  outage 6-11  : 4 iter, Vm min 1.0100 pu (bus  3), max 1.0900 pu, largest flow change  +140.6% on 9-10 (+7.3 MW)
+  outage 6-12  : 4 iter, Vm min 1.0100 pu (bus  3), max 1.0900 pu, largest flow change  +277.9% on 12-13 (+4.5 MW)
+  outage 6-13  : 4 iter, Vm min 0.9980 pu (bus 13), max 1.0900 pu, largest flow change  +711.4% on 12-13 (+11.5 MW)
+  outage 7-8   : islanded (bus 8 cut off), skipped
+  outage 7-9   : 4 iter, Vm min 1.0100 pu (bus  3), max 1.0900 pu, largest flow change  +230.3% on 10-11 (+8.7 MW)
+  outage 9-10  : 4 iter, Vm min 1.0100 pu (bus  3), max 1.0900 pu, largest flow change  +137.8% on 10-11 (+5.2 MW)
+  outage 9-14  : 4 iter, Vm min 0.9969 pu (bus 14), max 1.0900 pu, largest flow change  +171.5% on 13-14 (+9.7 MW)
+  outage 10-11 : 4 iter, Vm min 1.0100 pu (bus  3), max 1.0900 pu, largest flow change   +72.8% on 9-10 (+3.8 MW)
+  outage 12-13 : 4 iter, Vm min 1.0100 pu (bus  3), max 1.0900 pu, largest flow change   -21.1% on 6-12 (-1.6 MW)
+  outage 13-14 : 4 iter, Vm min 1.0100 pu (bus  3), max 1.0900 pu, largest flow change   +75.4% on 10-11 (+2.9 MW)
+Screened 20 outages: 19 solved, 1 islanded, 0 diverged; 0 with a bus below 0.95 pu
+Lowest voltage: outage 1-2 -> 0.9935 pu at bus 5
+
+Done. Tables in results/tables, figures in results/figures.
