@@ -65,7 +65,7 @@ The mismatch falls 0.92 → 0.10 → 7.1e-4 → 6.0e-8 → 7.8e-15 pu. The numbe
 
 ![One-line diagram](docs/one_line.png)
 
-> **TODO:** draw the IEEE 14-bus one-line diagram in draw.io and save it as `docs/one_line.png`.
+One-line diagram of the base case, with bus voltages, sending-end active power on every branch, generator outputs and loads, all taken from [`bus_results.csv`](results/tables/bus_results.csv) and [`branch_flows.csv`](results/tables/branch_flows.csv). The editable draw.io source is [`docs/ieee14_one_line.drawio`](docs/ieee14_one_line.drawio).
 
 ## Study 1: Solar PV integration
 
@@ -128,6 +128,7 @@ src/write_csv.m, save_figure.m, plot_colors.m   I/O and plotting helpers
 studies/validate_matpower.m, pv_integration.m, n1_contingency.m
 results/tables/*.csv, results/figures/*.png
 docs/WALKTHROUGH_ID.md    code walkthrough and interview notes (Indonesian)
+docs/one_line.png, docs/ieee14_one_line.drawio   one-line diagram (PNG + editable draw.io source)
 ```
 
 ## License
