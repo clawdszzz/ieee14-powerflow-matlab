@@ -30,8 +30,9 @@ function [Ybus, Yf, Yt] = build_ybus(baseMVA, bus, branch)
 %     given in MW / MVAr consumed at V = 1 pu).
 %
 %   Reference
-%     H. Saadat, Power System Analysis, Sec. 6.2 (Ybus) and Sec. 6.8
-%     (tap-changing transformer pi model); MATPOWER User's Manual, Sec. 3.2.
+%     H. Saadat, Power System Analysis, Ch. 6 (bus admittance matrix and
+%     tap-changing transformer model); MATPOWER User's Manual, branch model
+%     section (same pi model and tap convention).
 
 F_BUS = 1; T_BUS = 2; BR_R = 3; BR_X = 4; BR_B = 5; TAP = 9; SHIFT = 10;
 BR_STATUS = 11; GS = 5; BS = 6;

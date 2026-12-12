@@ -14,6 +14,7 @@ Ybus: 14x14, 54 nonzeros, max |Ybus_own - Ybus_mp| = 0.000e+00 (limit 1e-10)
   iter 3: max |mismatch| = 5.978e-08 pu
   iter 4: max |mismatch| = 7.774e-15 pu
 Converged in 4 iterations.
+Jacobian: 22x22, 146 structural nonzeros (30.2%); Ybus: 54 of 196 nonzeros (27.6%)
 
 === Stage 4: flows and losses ===
 Slack bus 1: P = 232.393 MW, Q = -16.549 MVAr

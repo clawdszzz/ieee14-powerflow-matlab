@@ -15,6 +15,9 @@
 
 %% ---------------- Configuration ----------------
 MATPOWER_PATH = fullfile('..', 'matpower');   % relative to this repo, or absolute
+if ~isempty(getenv('MATPOWER_PATH'))          % optional override from the shell
+    MATPOWER_PATH = getenv('MATPOWER_PATH');
+end
 
 TOL    = 1e-8;    % NR convergence tolerance on max |mismatch| [pu]
 MAX_IT = 20;      % NR iteration limit
@@ -71,6 +74,13 @@ for k = 1:numel(mis_hist)
 end
 assert(converged, 'Newton-Raphson did not converge');
 fprintf('Converged in %d iterations.\n', iter);
+% Jacobian sparsity: J has the nonzero pattern of the matching Ybus blocks.
+pvpq = [sys.pv; sys.pq];
+Ypat = spones(Ybus);
+Jpat = [Ypat(pvpq, pvpq), Ypat(pvpq, sys.pq); Ypat(sys.pq, pvpq), Ypat(sys.pq, sys.pq)];
+fprintf('Jacobian: %dx%d, %d structural nonzeros (%.1f%%); Ybus: %d of %d nonzeros (%.1f%%)\n', ...
+    size(Jpat, 1), size(Jpat, 2), nnz(Jpat), 100 * nnz(Jpat) / numel(Jpat), ...
+    nnz(Ybus), numel(Ybus), 100 * nnz(Ybus) / numel(Ybus));
 
 %% ---------------- Stage 4: flows and losses ----------------
 fprintf('\n=== Stage 4: flows and losses ===\n');

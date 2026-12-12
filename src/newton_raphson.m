@@ -23,7 +23,8 @@ function [Vm, Va, iter, mis_hist, converged] = newton_raphson(Ybus, Sbus, Vm0, V
 %     mis_hist  max |mismatch| [pu] at iterations 0..iter
 %     converged true if max |mismatch| < tol (no error is thrown otherwise)
 %
-%   Equations (Saadat, Power System Analysis, Eq. 6.52-6.62), with
+%   Equations (Saadat, Power System Analysis, Ch. 6, Newton-Raphson power
+%   flow in polar form), with
 %   Y_ij = |Y_ij| e^{j theta_ij}, V_i = |V_i| e^{j delta_i}:
 %     P_i =  sum_j |V_i||V_j||Y_ij| cos(theta_ij - delta_i + delta_j)
 %     Q_i = -sum_j |V_i||V_j||Y_ij| sin(theta_ij - delta_i + delta_j)
@@ -34,6 +35,9 @@ function [Vm, Va, iter, mis_hist, converged] = newton_raphson(Ybus, Sbus, Vm0, V
 
 pvpq = [pv(:); pq(:)];
 npvpq = numel(pvpq);
+% The slack bus is the angle reference and absorbs the power balance, so
+% none of its variables may appear among the unknowns.
+assert(~any(ismember(ref, pvpq)), 'newton_raphson: slack bus listed as PV/PQ');
 Vm = Vm0(:);
 Va = Va0(:);
 
@@ -42,7 +46,7 @@ converged = false;
 iter      = 0;
 
 while true
-    % --- Mismatch: scheduled minus calculated injection (Saadat 6.61) ---
+    % --- Mismatch: scheduled minus calculated injection ---
     V   = Vm .* exp(1j * Va);
     S   = V .* conj(Ybus * V);           % calculated P_i + jQ_i [pu]
     dS  = Sbus - S;
@@ -78,7 +82,7 @@ function J = polar_jacobian(Ybus, V, Vm, S, pv, pq)
 %            = |V_i||V_j||Y_ij| e^{-j(theta_ij - delta_i + delta_j)}
 %   so that  Re(E_ij) =  |V_i||V_j||Y_ij| cos(theta_ij - delta_i + delta_j)
 %            Im(E_ij) = -|V_i||V_j||Y_ij| sin(theta_ij - delta_i + delta_j)
-%   Then, for j ~= i (Saadat Eq. 6.53-6.60):
+%   Then, for j ~= i (Saadat Ch. 6, polar Jacobian elements):
 %     J1_ij = dP_i/d delta_j = -|V_i||V_j||Y_ij| sin(.)  =  Im(E_ij)
 %     J2_ij = dP_i/d|V_j|    =  |V_i||Y_ij| cos(.)       =  Re(E_ij)/|V_j|
 %     J3_ij = dQ_i/d delta_j = -|V_i||V_j||Y_ij| cos(.)  = -Re(E_ij)

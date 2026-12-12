@@ -24,11 +24,12 @@ function sys = prepare_case(mpc)
 %               set point VG at slack and PV buses (flat start)
 %     Va0       initial voltage angle [rad]: 0 everywhere except the slack,
 %               which keeps its reference angle from the case data
+%     Sg        scheduled generation per bus [MVA]
 %     Pd, Qd    bus loads [MW, MVAr]
 %
 %   Reference
-%     H. Saadat, Power System Analysis, 3rd ed., Sec. 6.4 (bus
-%     classification) and Eq. (6.24) for the net scheduled injection.
+%     H. Saadat, Power System Analysis, Ch. 6 (power flow problem: bus
+%     classification and net scheduled injections).
 
 % Column indices of the MATPOWER data format (see MATPOWER idx_bus/idx_gen).
 BUS_I = 1; BUS_TYPE = 2; PD = 3; QD = 4; VA = 9;
@@ -49,7 +50,7 @@ type    = mpc.bus(:, BUS_TYPE);
 sys.ref = find(type == 3);
 sys.pv  = find(type == 2);
 sys.pq  = find(type == 1);
-assert(numel(sys.ref) == 1, 'prepare_case: exactly one slack bus expected.');
+assert(isscalar(sys.ref), 'prepare_case: exactly one slack bus expected.');
 
 % Only in-service generators inject power.
 on   = mpc.gen(:, GEN_STATUS) > 0;
@@ -58,6 +59,7 @@ Sg   = accumarray(gbus, mpc.gen(on, PG) + 1j * mpc.gen(on, QG), [nb 1]);   % MVA
 Sd   = mpc.bus(:, PD) + 1j * mpc.bus(:, QD);                                % MVA
 
 sys.Sbus = (Sg - Sd) / mpc.baseMVA;                                        % pu
+sys.Sg   = Sg;                                                             % MVA
 sys.Pd   = mpc.bus(:, PD);
 sys.Qd   = mpc.bus(:, QD);
 
