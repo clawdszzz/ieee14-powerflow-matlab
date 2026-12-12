@@ -1,0 +1,10 @@
+metric,own,matpower,abs_diff,limit,status
+Ybus max element difference (pu),0,NaN,0,1e-10,PASS
+NR iterations from flat start,4,NaN,NaN,6,PASS
+Final max mismatch (pu),7.774140399e-15,NaN,NaN,1e-08,PASS
+Max |Vm difference| (pu),NaN,NaN,5.48006085e-12,1e-06,PASS
+Max |Va difference| (deg),NaN,NaN,2.619966466e-10,0.0001,PASS
+Total active loss (MW),13.39327236,13.39327236,4.669367115e-10,0.01,PASS
+Total reactive loss (MVAr),30.12238805,30.12238804,2.033484492e-09,NaN,info
+Slack P (MW),232.3932724,232.3932724,4.640327234e-09,NaN,info
+Slack Q (MVAr),-16.54930054,-16.54930054,6.99980518e-10,NaN,info

@@ -1,0 +1,14 @@
+# MATLAB / Octave temporary and autosave files
+*.asv
+*.m~
+*~
+*.mex*
+*.mat
+octave-workspace
+octave-core
+slprj/
+sccprj/
+codegen/
+*.autosave
+.DS_Store
+Thumbs.db
